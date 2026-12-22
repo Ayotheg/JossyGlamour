@@ -54,8 +54,8 @@ export const services = [
 ]
 
 export const stylingImage = {
-  src: img('traditional-outfit-red-gele'),
-  alt: 'Client styled in a red traditional outfit with a matching gele and gold jewellery',
+  src: img('personal-styling-consultation'),
+  alt: 'Personal stylist consulting one-on-one with a client over fabric swatches, a fascinator, and jewellery in a bright studio',
 }
 
 export const galleryFilters = [

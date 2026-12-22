@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { site, whatsappLink } from '../config/site.js'
-import { Instagram, Tiktok } from './BrandIcons.jsx'
+import { useBooking } from '../hooks/useBooking.js'
+import { Instagram, Tiktok, WhatsApp } from './BrandIcons.jsx'
 import Reveal from './Reveal.jsx'
 
 const year = new Date().getFullYear()
@@ -13,6 +14,12 @@ const iconLinkClass =
   'flex size-10 items-center justify-center rounded-full border border-white/20 text-pink-300 transition-colors duration-(--dur-fast) hover:border-pink-500 hover:bg-pink-500 hover:text-white'
 
 const contacts = [
+  {
+    label: 'WhatsApp',
+    href: whatsappLink('appointment'),
+    icon: WhatsApp,
+    external: true,
+  },
   { label: `Email ${site.email}`, href: `mailto:${site.email}`, icon: Mail },
   { label: `Call ${site.phone}`, href: site.phoneHref, icon: Phone },
   {
@@ -30,6 +37,8 @@ const contacts = [
 ]
 
 function Footer() {
+  const { openBooking } = useBooking()
+
   return (
     <footer id="contact" className="scroll-mt-20 bg-black text-white">
       <Reveal className="mx-auto max-w-site px-gutter pt-[clamp(48px,7vw,88px)] pb-24 font-ui tab:pb-12">
@@ -50,13 +59,27 @@ function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-1.5 text-[13.5px] leading-[1.7]">
+          <div className="flex flex-col gap-2 text-[13.5px] leading-[1.7]">
             <h2 className={headingClass}>Contact</h2>
             <span className="flex items-center gap-2 text-grey-300">
               <MapPin className="size-4 shrink-0 text-pink-300" aria-hidden="true" />
               {site.location}
             </span>
-            <div className="mt-3.5 flex flex-wrap gap-2.5">
+            <a
+              href={`mailto:${site.email}`}
+              className={`flex items-center gap-2 self-start ${linkClass}`}
+            >
+              <Mail className="size-4 shrink-0 text-pink-300" aria-hidden="true" />
+              {site.email}
+            </a>
+            <a
+              href={site.phoneHref}
+              className="flex items-center gap-2 self-start text-grey-300 transition-colors duration-(--dur-fast) hover:text-white"
+            >
+              <Phone className="size-4 shrink-0 text-pink-300" aria-hidden="true" />
+              {site.phone}
+            </a>
+            <div className="mt-2.5 flex flex-wrap gap-2.5">
               {contacts.map(({ label, href, icon: Icon, external }) => (
                 <a
                   key={href}
@@ -90,15 +113,14 @@ function Footer() {
               weddings and traditional events, including multiple outfit
               changes.
             </span>
-            <a
-              href={whatsappLink('consultation')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex items-center gap-1.5 self-start font-label text-xs font-semibold tracking-widest uppercase ${linkClass}`}
+            <button
+              type="button"
+              onClick={() => openBooking('consultation')}
+              className={`flex cursor-pointer items-center gap-1.5 self-start font-label text-xs font-semibold tracking-widest uppercase ${linkClass}`}
             >
               Book a Consultation
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
+            </button>
           </div>
         </div>
 

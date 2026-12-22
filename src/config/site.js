@@ -15,9 +15,10 @@ export const site = {
   phone: '+44 7587 975813',
   phoneHref: 'tel:+447587975813',
   email: 'info@jossyglamour.com',
-  // Every booking button opens a WhatsApp chat with this number; see
-  // whatsappLink() below for the pre-filled messages.
+  // Booking channels — see resolveBookingIntent(), whatsappLink(), and emailLink().
   whatsapp: 'https://wa.me/447587975813',
+  // Optional: add a Calendly or Cal.com booking URL here to show a 4th option in the booking modal.
+  calendly: '',
   instagram: 'https://instagram.com/jossyglamour',
   instagramHandle: '@jossyglamour',
   tiktok: 'https://www.tiktok.com/@newcastleglamheadwear',
@@ -28,17 +29,58 @@ export const site = {
   ],
 }
 
-// The message WhatsApp opens with, per button. The visitor can edit it before
-// sending.
-const whatsappMessages = {
-  appointment: 'Hi Jossyglamour, I would like to book an appointment.',
-  service: 'Hi Jossyglamour, I would like to book a service.',
-  consultation:
-    'Hi Jossyglamour, I would like to book a one-on-one personal styling consultation.',
+// Pre-filled booking intents shared between WhatsApp and Email.
+const bookingPresets = {
+  appointment: {
+    title: 'Book an Appointment',
+    subtitle:
+      'Choose how you’d like to reach us — share your event date and the look you have in mind.',
+    subject: 'Appointment Enquiry — Jossyglamour',
+    message: 'Hi Jossyglamour, I would like to book an appointment.',
+  },
+  service: {
+    title: 'Book a Service',
+    subtitle:
+      'Reach out on your preferred channel and we’ll confirm availability and details.',
+    subject: 'Service Booking Enquiry — Jossyglamour',
+    message: 'Hi Jossyglamour, I would like to book a service.',
+  },
+  consultation: {
+    title: 'Book a Private Consultation',
+    subtitle:
+      'Let’s plan your one-on-one styling session, outfit, headwear, and accessories.',
+    subject: 'One-on-One Styling Consultation — Jossyglamour',
+    message:
+      'Hi Jossyglamour, I would like to book a one-on-one personal styling consultation.',
+  },
 }
 
-// Pass a key of whatsappMessages, or any other text to use it as the message.
+export function resolveBookingIntent(intent = 'appointment') {
+  if (typeof intent === 'string') {
+    return bookingPresets[intent] ?? {
+      ...bookingPresets.service,
+      message: intent,
+    }
+  }
+
+  return {
+    title: intent.title ?? bookingPresets.service.title,
+    subtitle: intent.subtitle ?? bookingPresets.service.subtitle,
+    subject: intent.subject ?? `${intent.title ?? 'Booking Enquiry'} — Jossyglamour`,
+    message: intent.message ?? bookingPresets.service.message,
+  }
+}
+
+// Pass a key of bookingPresets, or any other text to use it as the message.
 export function whatsappLink(message) {
-  const text = whatsappMessages[message] ?? message
+  const text = bookingPresets[message]?.message ?? message
   return `${site.whatsapp}?text=${encodeURIComponent(text)}`
+}
+
+export function emailLink(subject, body) {
+  const params = new URLSearchParams()
+  if (subject) params.set('subject', subject)
+  if (body) params.set('body', body)
+  const query = params.toString().replace(/\+/g, '%20')
+  return `mailto:${site.email}${query ? `?${query}` : ''}`
 }
