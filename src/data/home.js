@@ -55,7 +55,7 @@ export const services = [
 
 export const stylingImage = {
   src: img('personal-styling-consultation'),
-  alt: 'Personal stylist adjusting a client’s burgundy gele during a one-on-one styling consultation in the studio',
+  alt: 'Personal stylist adjusting a client’s champagne-gold gele during a one-on-one styling consultation in the studio',
 }
 
 export const galleryFilters = [
