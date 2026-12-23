@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { ArrowRight, Calendar } from 'lucide-react'
-import { site, whatsappLink } from '../config/site.js'
+import { site } from '../config/site.js'
 import { DESKTOP_QUERY, useMediaQuery } from '../hooks/useMediaQuery.js'
+import { useBooking } from '../hooks/useBooking.js'
 
 // Each link scrolls to a section of the home page. Gallery only appears in
 // the mobile menu.
@@ -38,6 +39,7 @@ function Navbar() {
   const [active, setActive] = useState('')
   const { pathname } = useLocation()
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
+  const { openBooking } = useBooking()
   const onHome = pathname === '/'
   const open = menuOpen && !isDesktop
 
@@ -93,15 +95,14 @@ function Navbar() {
           </div>
         </div>
 
-        <a
-          href={whatsappLink('appointment')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden shrink-0 items-center justify-center gap-2 rounded-pill bg-pink-500 px-6.5 py-3.5 font-ui text-ui font-semibold whitespace-nowrap text-white shadow-cta transition-[background-color,box-shadow] duration-(--dur-fast) hover:bg-black hover:shadow-none desk:flex"
+        <button
+          type="button"
+          onClick={() => openBooking('appointment')}
+          className="hidden shrink-0 cursor-pointer items-center justify-center gap-2 rounded-pill bg-pink-500 px-6.5 py-3.5 font-ui text-ui font-semibold whitespace-nowrap text-white shadow-cta transition-[background-color,box-shadow] duration-(--dur-fast) hover:bg-black hover:shadow-none desk:flex"
         >
           <Calendar className="size-3.75" strokeWidth={2} aria-hidden="true" />
           Book an Appointment
-        </a>
+        </button>
 
         <button
           type="button"
@@ -145,17 +146,21 @@ function Navbar() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <a
-              href={whatsappLink('appointment')}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenu}
-              className="flex items-center justify-center gap-2.5 rounded-pill bg-pink-500 px-6.5 py-4.5 font-ui text-base font-semibold text-white"
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu()
+                openBooking('appointment')
+              }}
+              className="flex cursor-pointer items-center justify-center gap-2.5 rounded-pill bg-pink-500 px-6.5 py-4.5 font-ui text-base font-semibold text-white"
             >
               <Calendar className="size-4" strokeWidth={2} aria-hidden="true" />
               Book an Appointment
-            </a>
-            <div className="flex flex-wrap justify-between gap-3 font-label text-[13px]">
+            </button>
+            <div className="flex flex-wrap justify-between gap-x-4 gap-y-2 font-label text-[13px]">
+              <a href={`mailto:${site.email}`} className="text-charcoal">
+                {site.email}
+              </a>
               <a href={site.phoneHref} className="text-charcoal">
                 {site.phone}
               </a>

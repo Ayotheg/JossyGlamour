@@ -1,9 +1,11 @@
 import { ArrowRight } from 'lucide-react'
-import { whatsappLink } from '../../config/site.js'
 import { services } from '../../data/home.js'
+import { useBooking } from '../../hooks/useBooking.js'
 import Reveal from '../Reveal.jsx'
 
 function Services() {
+  const { openBooking } = useBooking()
+
   return (
     <section
       id="services"
@@ -16,28 +18,30 @@ function Services() {
           </div>
           <h2 className="font-display text-h2 font-bold">Our Services</h2>
         </div>
-        <a
-          href={whatsappLink('service')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden rounded-pill bg-black px-7 py-4 font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-pink-500 desk:block"
+        <button
+          type="button"
+          onClick={() => openBooking('service')}
+          className="hidden cursor-pointer rounded-pill bg-black px-7 py-4 font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-pink-500 desk:block"
         >
           Book a Service
-        </a>
+        </button>
       </Reveal>
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-5">
         {services.map((service, i) => (
           <Reveal key={service.num} delay={i * 120} className="flex">
-            <a
-              href={whatsappLink(
-                `Hi Jossyglamour, I would like to book ${service.title}.`,
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full flex-col overflow-hidden rounded-[18px] border border-line-pink bg-white text-black transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-card tab:rounded-xl"
+            <button
+              type="button"
+              onClick={() =>
+                openBooking({
+                  title: `Book ${service.title}`,
+                  subject: `${service.title} Enquiry — Jossyglamour`,
+                  message: `Hi Jossyglamour, I would like to book ${service.title}.`,
+                })
+              }
+              className="flex w-full cursor-pointer flex-col overflow-hidden rounded-[18px] border border-line-pink bg-white text-left text-black transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-card tab:rounded-xl"
             >
-              <div className="aspect-4/3 overflow-hidden bg-pink-300">
+              <div className="aspect-4/3 w-full overflow-hidden bg-pink-300">
                 <img
                   src={service.img}
                   alt={service.title}
@@ -68,20 +72,19 @@ function Services() {
                   <ArrowRight className="size-4 text-pink-500" aria-hidden="true" />
                 </div>
               </div>
-            </a>
+            </button>
           </Reveal>
         ))}
       </div>
 
-      <a
-        href={whatsappLink('service')}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 flex items-center justify-center gap-2.5 rounded-pill bg-black px-6 py-4.25 font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-pink-500 desk:hidden"
+      <button
+        type="button"
+        onClick={() => openBooking('service')}
+        className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-pill bg-black px-6 py-4.25 font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-pink-500 desk:hidden"
       >
         Book a Service
         <ArrowRight className="size-4" aria-hidden="true" />
-      </a>
+      </button>
     </section>
   )
 }

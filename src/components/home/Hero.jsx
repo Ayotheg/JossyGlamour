@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight } from 'lucide-react'
-import { site, whatsappLink } from '../../config/site.js'
+import { site } from '../../config/site.js'
 import { heroSlides } from '../../data/home.js'
 import { DESKTOP_QUERY, useMediaQuery } from '../../hooks/useMediaQuery.js'
+import { useBooking } from '../../hooks/useBooking.js'
 
 const SLIDE_INTERVAL = 5000
 
@@ -29,7 +30,7 @@ function Slides({ slide, className = '' }) {
   ))
 }
 
-function DesktopHero({ slide, setSlide }) {
+function DesktopHero({ slide, setSlide, onBook }) {
   return (
     <section className="mx-auto grid w-full max-w-site grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-[clamp(40px,6vw,96px)] px-gutter pt-[clamp(40px,6vw,80px)] pb-[clamp(56px,7vw,96px)]">
       <div className="flex flex-col gap-7">
@@ -40,15 +41,14 @@ function DesktopHero({ slide, setSlide }) {
           {intro}
         </p>
         <div className="flex animate-fade-up flex-wrap gap-3 pt-1 [animation-delay:.36s]">
-          <a
-            href={whatsappLink('appointment')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2.5 rounded-pill bg-black px-7.5 py-4.25 font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-pink-500"
+          <button
+            type="button"
+            onClick={onBook}
+            className="flex cursor-pointer items-center gap-2.5 rounded-pill bg-black px-7.5 py-4.25 font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-pink-500"
           >
             Book an Appointment
             <ArrowRight className="size-4" aria-hidden="true" />
-          </a>
+          </button>
           <Link
             to="/#services"
             className="rounded-pill border border-black px-7 py-4 font-ui text-small font-semibold text-black transition-colors duration-(--dur-fast) hover:border-pink-500 hover:text-pink-500"
@@ -96,7 +96,7 @@ function DesktopHero({ slide, setSlide }) {
 }
 
 // Phones and small tablets: a full-bleed photo with the headline over it.
-function MobileHero({ slide, setSlide }) {
+function MobileHero({ slide, setSlide, onBook }) {
   return (
     <section className="bg-blush">
       <div className="relative h-[min(calc(100svh-72px),620px)] min-h-110 overflow-hidden bg-charcoal">
@@ -130,15 +130,14 @@ function MobileHero({ slide, setSlide }) {
       <div className="flex animate-fade-up flex-col gap-6 px-5 pt-7 pb-12 [animation-delay:.2s]">
         <p className="text-base leading-[1.65] text-pretty text-charcoal">{intro}</p>
         <div className="flex flex-col gap-2.5">
-          <a
-            href={whatsappLink('appointment')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2.5 rounded-pill bg-black px-6 py-4.25 font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-pink-500"
+          <button
+            type="button"
+            onClick={onBook}
+            className="flex cursor-pointer items-center justify-center gap-2.5 rounded-pill bg-black px-6 py-4.25 font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-pink-500"
           >
             Book an Appointment
             <ArrowRight className="size-4" aria-hidden="true" />
-          </a>
+          </button>
           <Link
             to="/#services"
             className="flex justify-center rounded-pill border border-black px-6 py-4 font-ui text-small font-semibold text-black transition-colors duration-(--dur-fast) hover:border-pink-500 hover:text-pink-500"
@@ -158,6 +157,7 @@ function MobileHero({ slide, setSlide }) {
 function Hero() {
   const [slide, setSlide] = useState(0)
   const isDesktop = useMediaQuery(DESKTOP_QUERY)
+  const { openBooking } = useBooking()
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -168,10 +168,12 @@ function Hero() {
     return () => clearInterval(timer)
   }, [])
 
+  const handleBook = () => openBooking('appointment')
+
   return isDesktop ? (
-    <DesktopHero slide={slide} setSlide={setSlide} />
+    <DesktopHero slide={slide} setSlide={setSlide} onBook={handleBook} />
   ) : (
-    <MobileHero slide={slide} setSlide={setSlide} />
+    <MobileHero slide={slide} setSlide={setSlide} onBook={handleBook} />
   )
 }
 

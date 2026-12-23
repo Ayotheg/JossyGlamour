@@ -1,5 +1,5 @@
-import { whatsappLink } from '../../config/site.js'
 import { stylingImage } from '../../data/home.js'
+import { useBooking } from '../../hooks/useBooking.js'
 import Reveal from '../Reveal.jsx'
 
 const points = [
@@ -14,6 +14,8 @@ const points = [
 ]
 
 function PersonalStyling() {
+  const { openBooking } = useBooking()
+
   return (
     <section className="bg-white">
       <div className="mx-auto grid max-w-site grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-center gap-[clamp(32px,5vw,80px)] px-gutter py-section-y">
@@ -22,7 +24,7 @@ function PersonalStyling() {
             src={stylingImage.src}
             alt={stylingImage.alt}
             loading="lazy"
-            className="block size-full object-cover object-[50%_20%]"
+            className="block size-full object-cover object-[50%_15%]"
           />
         </Reveal>
 
@@ -53,14 +55,13 @@ function PersonalStyling() {
             ))}
           </div>
           <div className="flex">
-            <a
-              href={whatsappLink('consultation')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-auto rounded-pill bg-pink-500 px-7 py-4 text-center font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-black desk:flex-none"
+            <button
+              type="button"
+              onClick={() => openBooking('consultation')}
+              className="flex-auto cursor-pointer rounded-pill bg-pink-500 px-7 py-4 text-center font-ui text-small font-semibold text-white transition-colors duration-(--dur-fast) hover:bg-black desk:flex-none"
             >
               Book a Consultation
-            </a>
+            </button>
           </div>
         </Reveal>
       </div>
