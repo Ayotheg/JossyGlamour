@@ -24,7 +24,7 @@ function PersonalStyling() {
             src={stylingImage.src}
             alt={stylingImage.alt}
             loading="lazy"
-            className="block size-full object-cover object-[50%_25%]"
+            className="block size-full object-cover object-[50%_15%]"
           />
         </Reveal>
 
